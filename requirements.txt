@@ -1,4 +1,4 @@
-boto3>=1.43.121
+boto3>=1.44.13
 bs4>=0.0.1
 click>=8.5.1
 detect_delimiter>=0.1.1
