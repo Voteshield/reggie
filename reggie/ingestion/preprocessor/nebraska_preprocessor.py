@@ -161,7 +161,7 @@ class PreprocessNebraska(Preprocessor):
             self.file_check(len(new_files))
         for f in new_files:
             filename = f["name"].replace(" ", "").lower()
-            if "psr" in filename and ".txt" in filename:
+            if "psr" in filename and ".txt" in filename and "readme" not in filename:
                 logging.info(
                     "Reading Nebraska voter file from {}".format(f["name"])
                 )
@@ -202,6 +202,7 @@ class PreprocessNebraska(Preprocessor):
         if "birth_year" in df.columns:
             df.rename(columns={"birth_year": "date_of_birth"}, inplace=True)
 
+        
         sorted_codes, sorted_codes_dict = self.add_history(
             main_df=df, hist_code_df=history_code_df
         )
